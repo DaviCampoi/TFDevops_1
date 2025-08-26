@@ -18,23 +18,29 @@ def calcular_imc(peso, altura):
 
 
 # Programa principal
-try:
-    peso = input("Digite seu peso (kg): ").strip()
-    altura = input("Digite sua altura (m): ").strip()
+while True:
+    try:
+        peso = input("Digite seu peso (kg): ").strip()
+        altura = input("Digite sua altura (m): ").strip()
 
-    imc = calcular_imc(peso, altura)
-    print(f"Seu IMC é: {imc}")
+        imc = calcular_imc(peso, altura)
+        print(f"\nSeu IMC é: {imc}")
 
-    if imc < 18.5:
-        print("Classificação: Abaixo do peso")
-    elif 18.5 <= imc < 24.9:
-        print("Classificação: Peso normal")
-    elif 25 <= imc < 29.9:
-        print("Classificação: Sobrepeso")
-    elif 30 <= imc < 39.9:
-        print("Classificação: Obesidade")
-    else:
-        print("Classificação: Obesidade grave")
+        if imc < 18.5:
+            print("Classificação: Abaixo do peso")
+        elif 18.5 <= imc < 24.9:
+            print("Classificação: Peso normal")
+        elif 25 <= imc < 29.9:
+            print("Classificação: Sobrepeso")
+        elif 30 <= imc < 39.9:
+            print("Classificação: Obesidade")
+        else:
+            print("Classificação: Obesidade grave")
 
-except ValueError as e:
-    print(e)
+    except ValueError as e:
+        print(e)
+
+    repetir = input("\nDeseja inserir outro peso? (sim/não): ").strip()
+    if repetir.lower() != "sim":
+        print("Programa encerrado.")
+        break
